@@ -14,7 +14,7 @@ The repo has a deterministic harness for docs (govkit: `check` gate, PreToolUse 
 
 ## Decision
 
-- **Toolchain**: Go 1.26.5, pinned in `go.mod` (patch-level `go` directive; the toolchain auto-download honors it on machines with older installs).
+- **Toolchain**: Go 1.26.12, pinned in `go.mod` (patch-level `go` directive; the toolchain auto-download honors it on machines with older installs).
 - **Layout**: `cmd/mandat` for the single command, `internal/` for every package (one per plane as they materialize). No `pkg/` directory. Until a governed PRD/RFC is ratified, the tree holds only a harness-proving slice (`cmd/mandat`, `internal/buildinfo`) with no product logic.
 - **Task runner**: Makefile. `make check` is the single aggregate gate — format diff, lint, `go test -race -shuffle=on -count=1`, a go.mod tidy check, `govulncheck`, and a `CGO_ENABLED=0` build. CI runs the same Make target, so the gate has one definition and two consumers (local, CI).
 - **Linting and formatting share one tool**: golangci-lint v2 with a curated linter set biased to zero false positives, never `enable-all`. Formatting is gofumpt-strict plus goimports, run through `golangci-lint fmt` (`--diff` exits non-zero in the gate) so format and lint cannot drift apart. Exact tool versions are pinned where they run (Makefile, go.mod) — those files are the source of truth, not this ADR.

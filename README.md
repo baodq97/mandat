@@ -73,3 +73,7 @@ identities, Azure DevOps wiring, config, and first run.
 Read `CLAUDE.md` for the architecture and the code and docs policies. Two keyless gate
 families run in CI and locally: `make check` for code, `npx govkit check` for the
 governed docs.
+
+## License
+
+[MIT](LICENSE) © 2026 Bao Do.
